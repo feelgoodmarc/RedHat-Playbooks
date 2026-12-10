@@ -8,7 +8,4 @@
       ansible.builtin.apt:
         name: "*"
         update_cache: yes
-        state: latest 
-        Test
-        Test
-        
+        state: latest
