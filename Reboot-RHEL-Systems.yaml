@@ -1,0 +1,16 @@
+---
+- name: Reboot RHEL systems
+  hosts: rhel-servers
+  become: true
+  vars:
+    ansible_python_interpreter: /usr/bin/python3.12
+
+  tasks:
+    - name: Reboot RHEL server
+      ansible.builtin.reboot:
+        msg: "Rebooting RHEL system via Ansible"
+        connect_timeout: 5
+        reboot_timeout: 600
+        pre_reboot_delay: 5
+        post_reboot_delay: 30
+        test_command: uptime
